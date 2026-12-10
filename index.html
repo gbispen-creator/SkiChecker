@@ -1,0 +1,107 @@
+<!doctype html>
+<html lang="de">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f5f6f2">
+  <title>Schneetag — Ski planen mit der Snow Card Tirol</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+  <script src="areas.js" defer></script>
+  <script src="app.js" defer></script>
+</head>
+<body>
+  <header class="topbar">
+    <a class="brand" href="#" aria-label="Schneetag Startseite">
+      <span class="brand-mark" aria-hidden="true">✳</span>
+      <span>schneetag<span class="brand-period">.</span></span>
+    </a>
+    <div class="topbar-note"><span class="live-dot"></span> Snow Card Tirol <span class="topbar-divider">/</span> Dein Wetter-Check</div>
+    <button class="icon-button" id="refresh-button" type="button" aria-label="Wetter aktualisieren" title="Wetter aktualisieren">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 7v5h-5M4 17v-5h5"/><path d="M6.1 9a7 7 0 0 1 11.6-2L20 12M4 12l2.3 5a7 7 0 0 0 11.6-2"/></svg>
+    </button>
+  </header>
+
+  <main>
+    <section class="intro">
+      <div class="intro-copy">
+        <p class="eyebrow"><span class="eyebrow-line"></span> DEIN NÄCHSTER GUTER SKITAG</p>
+        <h1>Warten auf<br><span>den Sonnenschein?</span></h1>
+        <p class="intro-text">Finde heraus, wo und wann sich dein Skitag lohnt. Die Vorhersage vergleicht die Snow-Card-Gebiete nach Sonne, Wetter und Pistenangebot.</p>
+        <div class="intro-meta">
+          <span class="meta-icon">⌖</span>
+          <span>Tirol &amp; Umgebung</span><span class="meta-separator">·</span>
+          <span id="forecast-period">14-Tage-Vorschau</span>
+        </div>
+      </div>
+      <aside class="hero-card" aria-live="polite">
+        <div class="hero-card-top">
+          <span class="hero-label">BESTES SONNENFENSTER</span>
+          <span class="sun-mark" aria-hidden="true">☼</span>
+        </div>
+        <div id="best-window" class="best-window">
+          <span class="skeleton skeleton-title"></span>
+          <span class="skeleton skeleton-line"></span>
+        </div>
+        <div class="hero-rule"></div>
+        <p class="hero-footnote" id="hero-footnote">Wir gleichen gerade die Vorhersagen ab …</p>
+      </aside>
+      <div class="mountain-art" aria-hidden="true">
+        <svg viewBox="0 0 800 240" preserveAspectRatio="xMidYMax meet">
+          <path class="mountain-back" d="M0 204 117 115l38 29 85-97 46 50 71-66 37 34 68-38 62 57 34-23 74 73 36-39 132 109H0Z"/>
+          <path class="mountain-front" d="m0 226 119-76 48 30 88-72 49 34 78-49 57 40 77-31 80 61 48-21 73 84H0Z"/>
+          <path class="snow-cap" d="m202 83 38-36 46 50-25-10-12 11-14-15-13 13-9-9-12 7Zm113-32 42-39 37 34-16-5-15 12-15-9-10 12-10-11-9 10Zm126-24 34-19 62 57-25-13-15 13-15-17-12 10-13-16-15 8Zm197 74 30-32 37 27-16-7-11 12-12-9-9 11-10-9Z"/>
+        </svg>
+      </div>
+    </section>
+
+    <section class="dashboard" aria-labelledby="areas-heading">
+      <div class="section-heading">
+        <div>
+          <p class="eyebrow"><span class="eyebrow-line"></span> DEIN SCHNEE-CHECK</p>
+          <h2 id="areas-heading">Die Berge im Blick<span class="heading-dot">.</span></h2>
+        </div>
+        <div class="data-updated" id="updated-label"><span class="live-dot"></span> Wetter wird geladen</div>
+      </div>
+
+      <div class="toolbar">
+        <label class="search-box">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.8" cy="10.8" r="6.8"/><path d="m16 16 4.5 4.5"/></svg>
+          <input id="search-input" type="search" placeholder="Gebiet suchen …" autocomplete="off">
+          <kbd>⌘ K</kbd>
+        </label>
+        <div class="filter-group" role="group" aria-label="Gebiete filtern">
+          <button class="filter-button active" data-filter="all" type="button">Alle Gebiete</button>
+          <button class="filter-button" data-filter="sun" type="button"><span aria-hidden="true">☼</span> 4+ Std. Sonne</button>
+          <button class="filter-button" data-filter="saved" type="button"><span aria-hidden="true">♡</span> Merkliste <span class="saved-count" id="saved-count">0</span></button>
+        </div>
+        <label class="sort-control">
+          <span>Sortieren</span>
+          <select id="sort-select" aria-label="Gebiete sortieren">
+            <option value="sun">Meiste Sonne</option>
+            <option value="name">Name A–Z</option>
+            <option value="pistes">Meiste Pisten</option>
+          </select>
+        </label>
+      </div>
+
+      <div class="notice" role="note">
+        <span class="notice-icon" aria-hidden="true">i</span>
+        <p><strong>Pisten-km:</strong> Angezeigt wird die Gesamtpistenlänge des Gebiets. Live geöffnete Pistenkilometer sind je nach Skigebiet unterschiedlich veröffentlicht und hier noch nicht automatisch abrufbar.</p>
+      </div>
+
+      <div id="status-message" class="status-message" role="status" hidden></div>
+      <div id="area-grid" class="area-grid" aria-live="polite"></div>
+      <p class="source-note">Wettervorhersage: <a href="https://open-meteo.com/" target="_blank" rel="noreferrer">Open-Meteo</a> · Sonnenstunden sind prognostizierte tägliche Sonnenscheindauer am jeweiligen Ort. Bitte prüfe vor Abfahrt den offiziellen Pistenbericht.</p>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <span class="footer-brand"><span class="brand-mark" aria-hidden="true">✳</span> schneetag.</span>
+    <span>Für die Tage, die sich wirklich lohnen.</span>
+    <span class="footer-right">Snow Card Tirol · Wetter &amp; Skiplanung</span>
+  </footer>
+</body>
+</html>
